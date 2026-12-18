@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>Volp — Şifre Sıfırla</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -110,6 +112,8 @@
       const type = params.get('type');
       if (!token || type !== 'recovery') { showView('error-view'); return; }
       accessToken = token;
+      // Bağlantıdaki giriş anahtarını adres çubuğundan ve geçmişten temizle
+      history.replaceState(null, '', window.location.pathname);
       showView('reset-view');
     }
 
