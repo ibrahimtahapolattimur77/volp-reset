@@ -82,6 +82,9 @@
   </div>
 
   <script>
+    // Sayfa başka bir sitenin içine gömülürse kendi penceresinde aç
+    if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
+
     const SUPABASE_URL = 'https://zilanvsugobnhmbhuwso.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppbGFudnN1Z29ibmhtYmh1d3NvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5Njk1OTgsImV4cCI6MjA5NzU0NTU5OH0.VrnoxDwH8fpzAp2fczWbAEhqdBmPA6lYPG57y7vLGyU';
 
