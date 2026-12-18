@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volp — Sana Özel Film & Dizi Önerileri</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNjAiIHk9IjcyIiB3aWR0aD0iODAiIGhlaWdodD0iNDYiIHJ4PSI4IiBmaWxsPSIjRDRBRjM3Ii8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iOTUiIHI9IjE4IiBmaWxsPSIjMDAwIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iOTUiIHI9IjEwIiBmaWxsPSIjRDRBRjM3IiBvcGFjaXR5PSIwLjI1Ii8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iOTUiIHI9IjQiIGZpbGw9IiNENEFGMzciIG9wYWNpdHk9IjAuNSIvPgogIDxsaW5lIHgxPSI4MiIgeTE9IjExOCIgeDI9IjMwIiB5Mj0iMTg1IiBzdHJva2U9IiNENEFGMzciIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjExOCIgeTE9IjExOCIgeDI9IjE3MCIgeTI9IjE4NSIgc3Ryb2tlPSIjRDRBRjM3IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <meta name="description" content="Bu akşam ne izlesem? Volp'a kiminle ve nasıl bir şey izlemek istediğini yaz, sana özel film ve dizi önerileri getirsin. Yapay zekâ destekli film ve dizi öneri uygulaması.">
   <link rel="canonical" href="https://volp.app/">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -57,6 +57,7 @@
 
     .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 80px; position: relative; overflow: hidden; }
     .hero::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero h1 img.hero-logo { height: clamp(44px, 7vw, 88px); width: auto; display: block; margin: 0 auto; }
     .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 900; color: var(--gold); letter-spacing: 8px; margin-bottom: 16px; line-height: 1; }
     .hero-sub { font-size: clamp(18px, 3vw, 28px); color: var(--text2); margin-bottom: 16px; font-weight: 300; }
     .hero-desc { font-size: 16px; color: var(--text3); max-width: 480px; line-height: 1.6; margin-bottom: 48px; }
@@ -335,7 +336,7 @@
 <body>
 
 <nav id="nav">
-  <div class="nav-logo">VOLP</div>
+  <a href="/" class="nav-logo" aria-label="Volp ana sayfa"><img src="/volp-wordmark.svg" alt="Volp" width="104" height="26" style="display:block"></a>
   <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">☰</button>
   <ul class="nav-links" id="navLinks">
     <li><a href="#features">Özellikler</a></li>
@@ -347,7 +348,7 @@
 </nav>
 
 <section class="hero">
-  <h1>VOLP</h1>
+  <h1><img src="/volp-wordmark.svg" alt="Volp" class="hero-logo" width="400" height="100"></h1>
   <p class="hero-sub">Sana özel film & dizi önerileri</p>
   <p class="hero-desc">Volp, ne izleyeceğini bilemediğinde yanında olan yapay zeka destekli film ve dizi rehberin. Kişiselleştirilmiş öneriler, Volp'un samimi yorumları ve çok daha fazlası.</p>
   <div class="hero-btns">
@@ -375,7 +376,7 @@
             <div class="m-body">
               <div class="m-topbar">
                 <div class="m-iconbtn bg">🔍</div>
-                <div class="m-brand">VOLP</div>
+                <div class="m-brand"><img src="/volp-wordmark.svg" alt="" width="80" height="20" style="display:block"></div>
                 <div class="m-iconbtn">🔔<span class="m-dot"></span></div>
               </div>
               <div class="m-sec"><div class="m-sec-t">⭐ Volp Öneriyor</div></div>
@@ -396,17 +397,17 @@
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-chat-h">
-              <div class="m-logo-ic" style="width:40px;height:40px;border-radius:9px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div>
+              <div class="m-logo-ic" style="width:40px;height:40px;border-radius:9px;"><img src="/logo-avatar.svg" alt="" width="100%" height="100%" style="display:block"></div>
               <div style="flex:1;"><div class="m-chat-n">Film / Dizi Asistanı</div><div class="m-chat-s">Sana özel öneriler</div></div>
               <div class="m-roundbtn">🔄</div>
             </div>
             <div class="m-msgs">
               <div class="m-msg m-userrow"><div class="m-bub-user">🎬 Film</div></div>
-              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div><div class="m-botcol"><div class="m-bub-bot">Harika! Kiminle film izleyeceksin? 🎬</div></div></div>
+              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><img src="/logo-avatar.svg" alt="" width="100%" height="100%" style="display:block"></div><div class="m-botcol"><div class="m-bub-bot">Harika! Kiminle film izleyeceksin? 🎬</div></div></div>
               <div class="m-msg m-userrow"><div class="m-bub-user">❤️ Partnerimle</div></div>
-              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div><div class="m-botcol"><div class="m-bub-bot">Partnerinle mi? O zaman ikinizi de mutlu edecek bir film bulmamız lazım — kolay değil ama imkansız da değil 😏 İşte birkaç örnek:</div></div></div>
+              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><img src="/logo-avatar.svg" alt="" width="100%" height="100%" style="display:block"></div><div class="m-botcol"><div class="m-bub-bot">Partnerinle mi? O zaman ikinizi de mutlu edecek bir film bulmamız lazım — kolay değil ama imkansız da değil 😏 İşte birkaç örnek:</div></div></div>
               <div class="m-msg m-userrow"><div class="m-bub-user">❤️ Romantik, duygusal filmler</div></div>
-              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div><div class="m-botcol"><div class="m-bub-bot">İkinize özel seçtiklerim bunlar, keyifli seyirler! 🍿</div><div class="m-mcard"><div class="m-mcard-p"><img src="https://image.tmdb.org/t/p/w185/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg" alt="La La Land" loading="lazy"></div><div class="m-mcard-i"><div class="m-mcard-t">La La Land</div><div class="m-mcard-m"><span class="m-badge">2016</span><span class="m-badge">Romantik</span><span class="m-rate">★ 7.9</span></div><div class="m-mcard-w">Hayalleri ve aşkı arasında kalan iki sanatçının renkli, müzikli ve buruk hikâyesi.</div><div class="m-acts"><div class="m-act on">🔖</div><div class="m-act">✅</div><div class="m-act">👍</div><div class="m-act">👎</div></div></div></div><div class="m-mcard"><div class="m-mcard-p"><img src="https://image.tmdb.org/t/p/w185/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" alt="Titanik" loading="lazy"></div><div class="m-mcard-i"><div class="m-mcard-t">Titanik</div><div class="m-mcard-m"><span class="m-badge">1997</span><span class="m-badge">Romantik</span><span class="m-rate">★ 7.9</span></div><div class="m-mcard-w">Unutulmaz bir aşk, devasa bir yolculuk. İkinizi de aynı anda ağlatacak bir klasik.</div><div class="m-acts"><div class="m-act">🔖</div><div class="m-act">✅</div><div class="m-act">👍</div><div class="m-act">👎</div></div></div></div></div></div>
+              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><img src="/logo-avatar.svg" alt="" width="100%" height="100%" style="display:block"></div><div class="m-botcol"><div class="m-bub-bot">İkinize özel seçtiklerim bunlar, keyifli seyirler! 🍿</div><div class="m-mcard"><div class="m-mcard-p"><img src="https://image.tmdb.org/t/p/w185/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg" alt="La La Land" loading="lazy"></div><div class="m-mcard-i"><div class="m-mcard-t">La La Land</div><div class="m-mcard-m"><span class="m-badge">2016</span><span class="m-badge">Romantik</span><span class="m-rate">★ 7.9</span></div><div class="m-mcard-w">Hayalleri ve aşkı arasında kalan iki sanatçının renkli, müzikli ve buruk hikâyesi.</div><div class="m-acts"><div class="m-act on">🔖</div><div class="m-act">✅</div><div class="m-act">👍</div><div class="m-act">👎</div></div></div></div><div class="m-mcard"><div class="m-mcard-p"><img src="https://image.tmdb.org/t/p/w185/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" alt="Titanik" loading="lazy"></div><div class="m-mcard-i"><div class="m-mcard-t">Titanik</div><div class="m-mcard-m"><span class="m-badge">1997</span><span class="m-badge">Romantik</span><span class="m-rate">★ 7.9</span></div><div class="m-mcard-w">Unutulmaz bir aşk, devasa bir yolculuk. İkinizi de aynı anda ağlatacak bir klasik.</div><div class="m-acts"><div class="m-act">🔖</div><div class="m-act">✅</div><div class="m-act">👍</div><div class="m-act">👎</div></div></div></div></div></div>
             </div>
             <div class="m-inputrow">
               <div class="m-sendbtn">💡</div>
@@ -680,7 +681,7 @@
 </section>
 
 <footer>
-  <div class="footer-logo">VOLP</div>
+  <div class="footer-logo"><img src="/volp-wordmark.svg" alt="Volp" width="88" height="22" style="display:block;margin:0 auto"></div>
   <div class="footer-links">
     <a href="/privacy">Gizlilik Politikası</a>
     <a href="/terms">Kullanım Şartları</a>
