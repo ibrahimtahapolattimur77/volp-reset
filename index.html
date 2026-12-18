@@ -50,9 +50,7 @@
     .slide { min-width: 100%; display: flex; justify-content: center; }
 
     /* PHONE — tek boyut */
-    .phone { width: 260px; background: #0a0a0a; border-radius: 40px; border: 2px solid rgba(255,255,255,0.14); overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.12); position: relative; display: flex; flex-direction: column; }
-    /* Ekran içeriği telefonu doldursun, alt sekme çubuğu en alta otursun */
-    .phone > :nth-child(2) { flex: 1 0 auto; }
+    .phone { width: 260px; height: 600px; background: #000; border-radius: 40px; border: 2px solid rgba(255,255,255,0.14); overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.12); position: relative; }
     .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; background: #0a0a0a; border-radius: 0 0 18px 18px; z-index: 10; }
 
     /* NAV DOTS */
@@ -68,106 +66,158 @@
     /* SCREEN LABEL */
     .slide-label { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 1px; text-align: center; margin-bottom: 16px; opacity: 0.8; }
 
+    /* EKRANLAR — uygulamanın gerçek ölçüleri (390pt genişlik), telefona ölçeklenir */
+    .m-app { position: absolute; top: 0; left: 0; width: 390px; height: 908px; transform: scale(0.65641); transform-origin: 0 0; display: flex; flex-direction: column; background: #000; color: #fff; overflow: hidden; text-align: left; }
+    .m-app img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .m-app b { font-weight: inherit; }
+    .m-body { flex: 1; min-height: 0; overflow: hidden; }
+    .m-logo-ic { overflow: hidden; flex-shrink: 0; }
+    .m-logo-ic svg { display: block; }
+
     /* TABBAR */
-    .s-tabbar { display: flex; border-top: 1px solid rgba(255,255,255,0.07); padding: 8px 0 14px; background: #0a0a0a; }
-    .s-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .s-tab-icon { font-size: 16px; }
-    .s-tab-label { font-size: 8px; color: rgba(255,255,255,0.3); }
+    .m-tabbar { display: flex; flex-shrink: 0; padding: 8px 0 20px; background: #0A0A0A; border-top: 0.5px solid rgba(255,255,255,0.07); }
+    .m-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .m-tab-ic { font-size: 22px; line-height: 26px; }
+    .m-tab-lb { font-size: 10px; color: rgba(255,255,255,0.3); }
+    .m-tab-lb.on { color: #D4AF37; }
 
-    /* SCREEN: KEŞFET */
-    .s-topbar { display: flex; justify-content: space-between; align-items: center; padding: 30px 16px 12px; }
-    .s-logo { font-size: 16px; font-weight: 900; color: #D4AF37; letter-spacing: 3px; }
-    .s-icon-btn { width: 32px; height: 32px; border-radius: 16px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 14px; }
-    .s-section-title { font-size: 11px; font-weight: 700; color: #fff; padding: 0 16px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-    .s-section-title span { color: #D4AF37; font-weight: 400; font-size: 10px; }
-    .s-movies-row { display: flex; gap: 10px; padding: 0 16px; overflow: hidden; margin-bottom: 16px; }
-    .s-movie-card { flex-shrink: 0; width: 78px; }
-    .s-movie-poster { width: 78px; height: 116px; border-radius: 10px; overflow: hidden; position: relative; margin-bottom: 5px; background: #1a1a1a; }
-    .s-movie-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .s-imdb { position: absolute; top: 4px; right: 4px; background: #F5C518; border-radius: 3px; padding: 1px 4px; font-size: 7px; font-weight: 900; color: #000; }
-    .s-movie-name { font-size: 9px; color: rgba(255,255,255,0.75); line-height: 1.2; }
+    /* KEŞFET */
+    .m-topbar { display: flex; justify-content: space-between; align-items: center; padding: 52px 16px 12px; }
+    .m-iconbtn { width: 38px; height: 38px; border-radius: 19px; display: flex; align-items: center; justify-content: center; font-size: 18px; position: relative; }
+    .m-iconbtn.bg { background: rgba(255,255,255,0.14); }
+    .m-dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 4px; background: #ef4444; }
+    .m-brand { font-size: 20px; font-weight: 900; color: #D4AF37; letter-spacing: 3px; font-family: Georgia, 'Times New Roman', serif; }
+    .m-sec { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; margin-bottom: 10px; }
+    .m-sec-t { font-size: 16px; font-weight: 700; }
+    .m-more { font-size: 12px; color: #D4AF37; }
+    .m-hrow { display: flex; gap: 10px; padding: 0 16px; overflow: hidden; }
+    .m-pick { flex-shrink: 0; width: 150px; height: 220px; border-radius: 14px; overflow: hidden; position: relative; background: #1a1a1a; }
+    .m-pick-badge { position: absolute; top: 8px; right: 8px; background: #F5C518; border-radius: 6px; padding: 3px 7px; color: #000; font-size: 10px; font-weight: 900; }
+    .m-pick-grad { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(transparent, rgba(0,0,0,0.92)); }
+    .m-pick-lb { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.8); }
+    .m-pick-t { font-size: 13px; font-weight: 700; line-height: 17px; margin-top: 2px; }
+    .m-card { flex-shrink: 0; width: 110px; }
+    .m-card-p { width: 110px; height: 162px; border-radius: 10px; overflow: hidden; position: relative; margin-bottom: 6px; background: #1a1a1a; }
+    .m-card-b { position: absolute; top: 6px; right: 6px; background: #F5C518; border-radius: 4px; padding: 2px 5px; color: #000; font-size: 9px; font-weight: 900; }
+    .m-card-t { font-size: 11px; font-weight: 600; line-height: 15px; max-height: 30px; overflow: hidden; }
+    .m-card-y { font-size: 10px; margin-top: 2px; color: rgba(255,255,255,0.5); }
 
-    /* SCREEN: CHAT */
-    .s-chat-header { display: flex; align-items: center; gap: 10px; padding: 30px 16px 12px; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .s-chat-avatar { width: 32px; height: 32px; border-radius: 16px; background: rgba(212,175,55,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    .s-chat-name { font-size: 12px; font-weight: 700; color: #fff; }
-    .s-chat-sub { font-size: 9px; color: rgba(255,255,255,0.4); }
-    .s-messages { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .s-msg-bot { display: flex; gap: 7px; align-items: flex-start; }
-    .s-msg-avatar { width: 22px; height: 22px; border-radius: 11px; background: rgba(212,175,55,0.15); display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
-    .s-bubble-bot { background: rgba(255,255,255,0.08); border-radius: 3px 14px 14px 14px; padding: 8px 11px; max-width: 160px; font-size: 10px; color: rgba(255,255,255,0.8); line-height: 1.4; }
-    .s-bubble-user { background: rgba(212,175,55,0.13); border: 0.5px solid rgba(212,175,55,0.3); border-radius: 14px 3px 14px 14px; padding: 8px 11px; max-width: 150px; align-self: flex-end; font-size: 10px; color: #D4AF37; line-height: 1.4; }
-    .s-rec-card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 9px; display: flex; gap: 9px; margin-left: 29px; }
-    .s-rec-poster { width: 44px; height: 64px; border-radius: 7px; overflow: hidden; flex-shrink: 0; background: #1a1a1a; }
-    .s-rec-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .s-rec-title { font-size: 10px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-    .s-rec-meta { font-size: 9px; color: #D4AF37; margin-bottom: 3px; }
-    .s-rec-why { font-size: 8px; color: rgba(255,255,255,0.5); line-height: 1.3; }
+    /* CHAT */
+    .m-chat-h { display: flex; align-items: center; gap: 12px; padding: 52px 16px 12px; border-bottom: 0.5px solid rgba(255,255,255,0.07); flex-shrink: 0; }
+    .m-chat-n { font-size: 15px; font-weight: 700; }
+    .m-chat-s { font-size: 11px; color: rgba(255,255,255,0.5); }
+    .m-roundbtn { width: 34px; height: 34px; border-radius: 17px; background: #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .m-msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 14px 8px; }
+    .m-msg { margin-bottom: 12px; flex-shrink: 0; }
+    .m-userrow { display: flex; justify-content: flex-end; padding-left: 40px; }
+    .m-bub-user { background: rgba(212,175,55,0.13); border: 0.5px solid rgba(212,175,55,0.3); border-radius: 16px 16px 4px 16px; padding: 10px 14px; color: #D4AF37; font-size: 13px; line-height: 19px; }
+    .m-botrow { display: flex; gap: 8px; align-items: flex-start; }
+    .m-botcol { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .m-bub-bot { background: rgba(128,128,128,0.15); border-radius: 4px 16px 16px 16px; max-width: 85%; padding: 10px 14px; font-size: 13px; line-height: 19px; align-self: flex-start; }
+    .m-mcard { display: flex; gap: 10px; background: #1A1A1A; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 10px; }
+    .m-mcard-p { width: 60px; height: 90px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .m-mcard-i { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .m-mcard-t { font-size: 13px; font-weight: 700; }
+    .m-mcard-m { display: flex; gap: 5px; align-items: center; }
+    .m-badge { background: rgba(212,175,55,0.15); border-radius: 20px; padding: 2px 7px; color: #D4AF37; font-size: 9px; font-weight: 600; }
+    .m-rate { color: #D4AF37; font-size: 10px; font-weight: 700; }
+    .m-mcard-w { font-size: 11px; line-height: 15px; color: rgba(255,255,255,0.5); max-height: 30px; overflow: hidden; }
+    .m-acts { display: flex; gap: 5px; margin-top: 3px; }
+    .m-act { width: 30px; height: 30px; border-radius: 15px; border: 0.5px solid rgba(255,255,255,0.12); background: #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .m-act.on { background: rgba(212,175,55,0.2); border-color: #D4AF37; }
+    .m-inputrow { display: flex; gap: 8px; align-items: flex-end; padding: 10px 14px; border-top: 0.5px solid rgba(255,255,255,0.07); flex-shrink: 0; }
+    .m-sendbtn { width: 40px; height: 40px; border-radius: 20px; background: #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 4px; flex-shrink: 0; }
+    .m-inputbox { flex: 1; border: 1px solid rgba(255,255,255,0.12); background: #1A1A1A; border-radius: 24px; padding: 15px 14px; font-size: 14px; line-height: 18px; color: rgba(255,255,255,0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* SCREEN: DETAY */
-    .s-detail-poster { width: 100%; height: 190px; overflow: hidden; position: relative; background: #1a1a1a; }
-    .s-detail-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .s-detail-gradient { position: absolute; bottom: 0; left: 0; right: 0; height: 90px; background: linear-gradient(transparent, #000); }
-    .s-detail-back { position: absolute; top: 30px; left: 16px; width: 32px; height: 32px; border-radius: 16px; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; }
-    .s-detail-content { padding: 0 14px 12px; }
-    .s-detail-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 7px; }
-    .s-detail-meta { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .s-meta-badge { background: rgba(212,175,55,0.15); border-radius: 10px; padding: 2px 8px; font-size: 9px; color: #D4AF37; font-weight: 600; }
-    .s-detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
-    .s-action-btn { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 13px; }
-    .s-action-btn.active { background: rgba(212,175,55,0.18); border: 1px solid rgba(212,175,55,0.4); }
-    .s-action-label { font-size: 8px; color: rgba(255,255,255,0.45); margin-top: 3px; }
-    .s-action-btn.active .s-action-label { color: #D4AF37; }
-    .s-volp-box { background: rgba(212,175,55,0.06); border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; padding: 10px; }
-    .s-volp-header { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; font-size: 9px; font-weight: 700; color: #D4AF37; }
-    .s-volp-text { font-size: 8.5px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+    /* FİLM DETAY */
+    .m-dt-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 54px 16px 12px; }
+    .m-dt-back { width: 48px; height: 48px; border-radius: 24px; background: rgba(0,0,0,0.7); border: 0.5px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; }
+    .m-dt-trailer { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.5); border-radius: 20px; padding: 8px 14px; font-size: 13px; }
+    .m-dt-trailer b { font-size: 12px; font-weight: 600; }
+    .m-dt-backdrop { width: 100%; height: 420px; position: relative; background: #1a1a1a; }
+    .m-dt-grad { position: absolute; inset: 0; background: linear-gradient(transparent, rgba(0,0,0,0.6), #000); }
+    .m-dt-content { padding: 24px 20px 20px; margin-top: -30px; position: relative; background: #000; }
+    .m-dt-title { font-size: 24px; font-weight: 800; line-height: 30px; margin-bottom: 10px; }
+    .m-dt-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .m-dt-badge { background: rgba(212,175,55,0.15); border-radius: 20px; padding: 4px 12px; color: #D4AF37; font-size: 12px; font-weight: 600; }
+    .m-dt-rate { color: #D4AF37; font-size: 14px; font-weight: 700; }
+    .m-dt-ov { font-size: 14px; line-height: 22px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+    .m-dt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .m-dt-act { flex: 1 1 40%; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.07); background: #1A1A1A; border-radius: 14px; padding: 14px; font-size: 20px; }
+    .m-dt-act span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); }
+    .m-dt-volp { margin: 0 16px 16px; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 16px; padding: 16px; }
+    .m-dt-volp-h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 20px; }
+    .m-dt-volp-h b { color: #D4AF37; font-size: 14px; font-weight: 700; }
+    .m-dt-volp-t { font-size: 14px; line-height: 22px; }
+    .m-ask { position: absolute; right: 16px; bottom: 24px; display: flex; align-items: center; gap: 8px; background: #D4AF37; border-radius: 30px; padding: 12px 18px; font-size: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+    .m-ask b { color: #000; font-size: 13px; font-weight: 700; }
 
-    /* SCREEN: PROFİL */
-    .s-profile-top { padding: 30px 16px 16px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .s-avatar { width: 60px; height: 60px; border-radius: 30px; background: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: #fff; margin: 0 auto 10px; }
-    .s-profile-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-    .s-profile-email { font-size: 9px; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
-    .s-stats-row { display: flex; gap: 8px; justify-content: center; }
-    .s-stat { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px 14px; text-align: center; }
-    .s-stat-num { font-size: 16px; font-weight: 700; color: #D4AF37; }
-    .s-stat-label { font-size: 8px; color: rgba(255,255,255,0.4); margin-top: 2px; }
-    .s-lists { padding: 10px 16px; }
-    .s-list-title { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
-    .s-list-row { display: flex; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .s-list-icon { font-size: 15px; margin-right: 10px; }
-    .s-list-name { font-size: 11px; color: #fff; flex: 1; }
-    .s-list-count { font-size: 10px; color: rgba(255,255,255,0.3); }
+    /* PROFİL */
+    .m-pr-top { display: flex; flex-direction: column; align-items: center; padding: 60px 0 12px; }
+    .m-pr-av { width: 76px; height: 76px; border-radius: 38px; background: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+    .m-pr-name { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+    .m-pr-mail { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .m-pr-stats { display: flex; gap: 10px; padding: 0 16px; margin-bottom: 20px; }
+    .m-pr-stat { flex: 1; background: #111; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; }
+    .m-pr-stat b { color: #D4AF37; font-size: 22px; font-weight: 700; }
+    .m-pr-stat span { font-size: 10px; margin-top: 3px; color: rgba(255,255,255,0.5); }
+    .m-pr-sec { padding: 0 16px; }
+    .m-pr-st { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+    .m-pr-row { display: flex; align-items: center; padding: 14px 0; border-bottom: 0.5px solid rgba(255,255,255,0.07); }
+    .m-pr-ic { font-size: 20px; margin-right: 10px; }
+    .m-pr-ic.s { font-size: 18px; }
+    .m-pr-l { flex: 1; font-size: 15px; }
+    .m-pr-c { font-size: 14px; color: rgba(255,255,255,0.3); }
+    .m-toggle { width: 46px; height: 27px; border-radius: 14px; background: #D4AF37; display: flex; align-items: center; justify-content: flex-end; padding: 0 3px; }
+    .m-toggle i { width: 21px; height: 21px; border-radius: 11px; background: #fff; }
 
-    /* SCREEN: ARAMA */
-    .s-search-header { padding: 30px 16px 12px; }
-    .s-search-bar { display: flex; align-items: center; background: rgba(255,255,255,0.08); border-radius: 14px; padding: 10px 14px; gap: 8px; margin-bottom: 10px; }
-    .s-search-input { font-size: 11px; color: rgba(255,255,255,0.5); flex: 1; }
-    .s-filter-tabs { display: flex; gap: 7px; margin-bottom: 10px; }
-    .s-ftab { padding: 5px 12px; border-radius: 16px; font-size: 9px; border: 0.5px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
-    .s-ftab.active { background: rgba(212,175,55,0.15); border-color: #D4AF37; color: #D4AF37; }
-    .s-search-results { padding: 0 16px; display: flex; flex-direction: column; gap: 9px; }
-    .s-result-row { display: flex; gap: 10px; background: rgba(255,255,255,0.04); border-radius: 12px; padding: 9px; }
-    .s-result-poster { width: 44px; height: 64px; border-radius: 7px; overflow: hidden; flex-shrink: 0; background: #1a1a1a; }
-    .s-result-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .s-result-title { font-size: 10px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-    .s-result-meta { font-size: 9px; color: #D4AF37; margin-bottom: 3px; }
-    .s-result-overview { font-size: 8px; color: rgba(255,255,255,0.4); line-height: 1.3; }
-    .s-type-badge { display: inline-block; background: rgba(212,175,55,0.12); border-radius: 4px; padding: 1px 5px; font-size: 8px; color: #D4AF37; font-weight: 600; }
+    /* ARAMA */
+    .m-se-h { display: flex; align-items: center; justify-content: space-between; padding: 58px 16px 14px; }
+    .m-se-back { width: 48px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+    .m-se-title { font-size: 17px; font-weight: 700; }
+    .m-se-chips { display: flex; gap: 6px; padding: 0 16px; margin-bottom: 10px; }
+    .m-chip { padding: 7px 14px; border-radius: 20px; background: #1A1A1A; border: 0.5px solid rgba(255,255,255,0.07); color: rgba(255,255,255,0.5); font-size: 12px; }
+    .m-chip.on { background: rgba(212,175,55,0.15); border: 1px solid #D4AF37; color: #D4AF37; font-weight: 600; }
+    .m-se-box { background: #1A1A1A; border-radius: 16px; margin: 0 16px 16px; padding: 14px; font-size: 15px; line-height: 20px; color: rgba(255,255,255,0.3); }
+    .m-se-list { padding: 0 14px; }
+    .m-sr { display: flex; gap: 12px; margin-bottom: 12px; background: #111; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 10px; }
+    .m-sr-p { width: 58px; height: 87px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #1a1a1a; }
+    .m-sr-i { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .m-sr-t { font-size: 13px; font-weight: 700; }
+    .m-sr-m { display: flex; gap: 5px; align-items: center; }
+    .m-sr-y { font-size: 11px; color: rgba(255,255,255,0.5); }
+    .m-sr-r { font-size: 11px; font-weight: 700; color: #D4AF37; }
+    .m-type { background: rgba(212,175,55,0.12); border-radius: 8px; padding: 2px 6px; color: #D4AF37; font-size: 9px; font-weight: 600; }
+    .m-type.tv { background: rgba(99,102,241,0.15); color: #818CF8; }
+    .m-sr-o { font-size: 11px; line-height: 15px; color: rgba(255,255,255,0.5); max-height: 30px; overflow: hidden; }
 
-    /* SCREEN: FİLTRELEME */
-    .screen-filter-top { background: #000; padding: 22px 16px 10px; }
-    .screen-filter { background: #111; border-radius: 22px 22px 0 0; }
-    .s-filter-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 12px; }
-    .s-filter-title { font-size: 14px; font-weight: 700; color: #fff; }
-    .s-filter-close { width: 28px; height: 28px; border-radius: 14px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; }
-    .s-filter-section { padding: 0 16px; margin-bottom: 12px; }
-    .s-filter-label { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 7px; }
-    .s-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .s-chip { padding: 5px 12px; border-radius: 16px; font-size: 9px; border: 0.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
-    .s-chip.on { background: rgba(212,175,55,0.12); border-color: #D4AF37; color: #D4AF37; font-weight: 600; }
-    .s-filter-btns { display: flex; gap: 10px; padding: 12px 16px 16px; }
-    .s-filter-reset { flex: 1; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px; text-align: center; font-size: 10px; color: rgba(255,255,255,0.5); }
-    .s-filter-apply { flex: 2; background: #D4AF37; border-radius: 12px; padding: 10px; text-align: center; font-size: 10px; font-weight: 700; color: #000; }
+    /* KATEGORİ + FİLTRE */
+    .m-cat-h { display: flex; align-items: center; gap: 10px; padding: 54px 14px 10px; border-bottom: 0.5px solid rgba(128,128,128,0.2); }
+    .m-cat-back { width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+    .m-cat-title { flex: 1; font-size: 16px; font-weight: 700; }
+    .m-cat-fbtn { display: flex; align-items: center; gap: 4px; border: 0.5px solid #D4AF37; background: rgba(212,175,55,0.15); border-radius: 18px; padding: 7px 10px; font-size: 13px; }
+    .m-cat-fbtn b { color: #D4AF37; font-size: 11px; font-weight: 600; }
+    .m-cat-sorts { border-bottom: 0.5px solid rgba(255,255,255,0.07); padding-bottom: 10px; }
+    .m-cat-row { display: flex; gap: 8px; padding: 10px 14px 6px; }
+    .m-sort { border: 0.5px solid rgba(255,255,255,0.07); background: #1A1A1A; border-radius: 20px; padding: 12px 8px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); white-space: nowrap; }
+    .m-sort.on { background: rgba(212,175,55,0.12); border-color: #D4AF37; color: #D4AF37; font-weight: 700; }
+    .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+    .m-gc-p { width: 100%; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; position: relative; margin-bottom: 5px; background: #1a1a1a; }
+    .m-gc-b { position: absolute; top: 5px; right: 5px; background: #F5C518; border-radius: 4px; padding: 2px 4px; color: #000; font-size: 8px; font-weight: 900; }
+    .m-gc-t { font-size: 10px; font-weight: 600; line-height: 14px; max-height: 28px; overflow: hidden; }
+    .m-gc-y { font-size: 9px; margin-top: 1px; color: rgba(255,255,255,0.5); }
+    .m-dim { position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+    .m-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #111; border-radius: 22px 22px 0 0; padding: 20px 20px 32px; }
+    .m-sheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .m-sheet-t { font-size: 16px; font-weight: 700; }
+    .m-sheet-x { width: 30px; height: 30px; border-radius: 15px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .m-flabel { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; color: rgba(128,128,128,0.8); }
+    .m-fchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .m-fchip { border: 0.5px solid rgba(255,255,255,0.12); background: #1A1A1A; border-radius: 20px; padding: 7px 12px; font-size: 11px; }
+    .m-fchip.on { background: rgba(212,175,55,0.12); border-color: #D4AF37; color: #D4AF37; font-weight: 600; }
+    .m-sheet-btns { display: flex; gap: 10px; margin-top: 6px; }
+    .m-reset { flex: 1; border: 1px solid rgba(255,255,255,0.12); border-radius: 13px; padding: 13px; text-align: center; color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 600; }
+    .m-apply { flex: 2; background: #D4AF37; border-radius: 13px; padding: 13px; text-align: center; color: #000; font-size: 14px; font-weight: 700; }
 
     /* FEATURES */
     .features { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
@@ -251,47 +301,21 @@
       <div class="slide">
         <div class="phone">
           <div class="phone-notch"></div>
-          <div style="background:#000;">
-            <div class="s-topbar">
-              <div class="s-icon-btn">🔍</div>
-              <div class="s-logo">VOLP</div>
-              <div class="s-icon-btn">🔔</div>
+          <div class="m-app">
+            <div class="m-body">
+              <div class="m-topbar">
+                <div class="m-iconbtn bg">🔍</div>
+                <div class="m-brand">VOLP</div>
+                <div class="m-iconbtn">🔔<span class="m-dot"></span></div>
+              </div>
+              <div class="m-sec"><div class="m-sec-t">⭐ Volp Öneriyor</div></div>
+              <div class="m-hrow" style="margin-bottom:24px;"><div class="m-pick"><img src="https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Kara Şövalye" loading="lazy"><div class="m-pick-badge">★ 9.0</div><div class="m-pick-grad"><div class="m-pick-lb">💥 Aksiyon</div><div class="m-pick-t">Kara Şövalye</div></div></div><div class="m-pick"><img src="https://image.tmdb.org/t/p/w342/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="Esaretin Bedeli" loading="lazy"><div class="m-pick-badge">★ 9.3</div><div class="m-pick-grad"><div class="m-pick-lb">🎭 Drama</div><div class="m-pick-t">Esaretin Bedeli</div></div></div><div class="m-pick"><img src="https://image.tmdb.org/t/p/w342/74hLDKjD5aGYOotO6esUVaeISa2.jpg" alt="Hayat Güzeldir" loading="lazy"><div class="m-pick-badge">★ 8.6</div><div class="m-pick-grad"><div class="m-pick-lb">😂 Komedi</div><div class="m-pick-t">Hayat Güzeldir</div></div></div></div>
+              <div class="m-sec"><div class="m-sec-t">🔥 En Çok Beğenilenler</div><div class="m-more">Tümü ›</div></div>
+              <div class="m-hrow" style="margin-bottom:20px;"><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="Baba" loading="lazy"><div class="m-card-b">9.2</div></div><div class="m-card-t">Baba</div><div class="m-card-y">1972</div></div><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Yıldızlararası" loading="lazy"><div class="m-card-b">8.7</div></div><div class="m-card-t">Yıldızlararası</div><div class="m-card-y">2014</div></div><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parazit" loading="lazy"><div class="m-card-b">8.5</div></div><div class="m-card-t">Parazit</div><div class="m-card-y">2019</div></div><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Başlangıç" loading="lazy"><div class="m-card-b">8.8</div></div><div class="m-card-t">Başlangıç</div><div class="m-card-y">2010</div></div></div>
+              <div class="m-sec"><div class="m-sec-t">💥 Aksiyon</div><div class="m-more">Tümü ›</div></div>
+              <div class="m-hrow"><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="Matrix" loading="lazy"><div class="m-card-b">8.7</div></div><div class="m-card-t">Matrix</div><div class="m-card-y">1999</div></div><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg" alt="Mad Max: Öfkeli Yollar" loading="lazy"><div class="m-card-b">8.1</div></div><div class="m-card-t">Mad Max: Öfkeli Yollar</div><div class="m-card-y">2015</div></div><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg" alt="Gladyatör" loading="lazy"><div class="m-card-b">8.5</div></div><div class="m-card-t">Gladyatör</div><div class="m-card-y">2000</div></div><div class="m-card"><div class="m-card-p"><img src="https://image.tmdb.org/t/p/w185/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg" alt="John Wick" loading="lazy"><div class="m-card-b">7.4</div></div><div class="m-card-t">John Wick</div><div class="m-card-y">2014</div></div></div>
             </div>
-            <div class="s-section-title">⭐ Volp Öneriyor <span>Tümü ›</span></div>
-            <div class="s-movies-row">
-              <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="Shawshank"><div class="s-imdb">★9.3</div></div>
-                <div class="s-movie-name">Shawshank</div>
-              </div>
-              <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar"><div class="s-imdb">★8.7</div></div>
-                <div class="s-movie-name">Interstellar</div>
-              </div>
-              <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite"><div class="s-imdb">★8.5</div></div>
-                <div class="s-movie-name">Parasite</div>
-              </div>
-            </div>
-            <div class="s-section-title">🔥 En Çok Beğenilenler <span>Tümü ›</span></div>
-            <div class="s-movies-row">
-              <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Dark Knight"><div class="s-imdb">★9.0</div></div>
-                <div class="s-movie-name">Dark Knight</div>
-              </div>
-              <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception"><div class="s-imdb">★8.8</div></div>
-                <div class="s-movie-name">Inception</div>
-              </div>
-              <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="Godfather"><div class="s-imdb">★9.2</div></div>
-                <div class="s-movie-name">Godfather</div>
-              </div>
-            </div>
-          </div>
-          <div class="s-tabbar">
-            <div class="s-tab"><div class="s-tab-icon">🧭</div><div class="s-tab-label" style="color:#D4AF37;">Keşfet</div></div>
-            <div class="s-tab"><div class="s-tab-icon">💬</div><div class="s-tab-label">Chat</div></div>
-            <div class="s-tab"><div class="s-tab-icon">👤</div><div class="s-tab-label">Profil</div></div>
+            <div class="m-tabbar"><div class="m-tab"><div class="m-tab-ic">🧭</div><div class="m-tab-lb on">Keşfet</div></div><div class="m-tab"><div class="m-tab-ic">💬</div><div class="m-tab-lb">Chat</div></div><div class="m-tab"><div class="m-tab-ic">👤</div><div class="m-tab-lb">Profil</div></div></div>
           </div>
         </div>
       </div>
@@ -300,46 +324,26 @@
       <div class="slide">
         <div class="phone">
           <div class="phone-notch"></div>
-          <div style="background:#000;">
-            <div class="s-chat-header">
-              <div class="s-chat-avatar">🎬</div>
-              <div>
-                <div class="s-chat-name">Film / Dizi Asistanı</div>
-                <div class="s-chat-sub">Sana özel öneriler</div>
-              </div>
+          <div class="m-app">
+            <div class="m-chat-h">
+              <div class="m-logo-ic" style="width:40px;height:40px;border-radius:9px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div>
+              <div style="flex:1;"><div class="m-chat-n">Film / Dizi Asistanı</div><div class="m-chat-s">Sana özel öneriler</div></div>
+              <div class="m-roundbtn">🔄</div>
             </div>
-            <div class="s-messages">
-              <div class="s-msg-bot">
-                <div class="s-msg-avatar">🎬</div>
-                <div class="s-bubble-bot">Hey! Ben Volp 🎬 sana mükemmel filmi bulmak benim işim!</div>
-              </div>
-              <div class="s-bubble-user">Partnerimle romantik ama klişe olmayan bir film ❤️</div>
-              <div class="s-msg-bot">
-                <div class="s-msg-avatar">🎬</div>
-                <div class="s-bubble-bot">Mükemmel! İşte ikinizi de mutlu edecek önerilerim 😏</div>
-              </div>
-              <div class="s-rec-card">
-                <div class="s-rec-poster"><img src="https://image.tmdb.org/t/p/w185/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception"></div>
-                <div>
-                  <div class="s-rec-title">Inception</div>
-                  <div class="s-rec-meta">★ 8.8 · 2010</div>
-                  <div class="s-rec-why">Rüyanın içinde rüya — zihin büken gerilim şaheseri.</div>
-                </div>
-              </div>
-              <div class="s-rec-card">
-                <div class="s-rec-poster"><img src="https://image.tmdb.org/t/p/w185/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="Shawshank"></div>
-                <div>
-                  <div class="s-rec-title">Shawshank</div>
-                  <div class="s-rec-meta">★ 9.3 · 1994</div>
-                  <div class="s-rec-why">Umut ve özgürlük üzerine sinema tarihinin en iyisi.</div>
-                </div>
-              </div>
+            <div class="m-msgs">
+              <div class="m-msg m-userrow"><div class="m-bub-user">🎬 Film</div></div>
+              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div><div class="m-botcol"><div class="m-bub-bot">Harika! Kiminle film izleyeceksin? 🎬</div></div></div>
+              <div class="m-msg m-userrow"><div class="m-bub-user">❤️ Partnerimle</div></div>
+              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div><div class="m-botcol"><div class="m-bub-bot">Partnerinle mi? O zaman ikinizi de mutlu edecek bir film bulmamız lazım — kolay değil ama imkansız da değil 😏 İşte birkaç örnek:</div></div></div>
+              <div class="m-msg m-userrow"><div class="m-bub-user">❤️ Romantik, duygusal filmler</div></div>
+              <div class="m-msg m-botrow"><div class="m-logo-ic" style="width:28px;height:28px;border-radius:6px;"><svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" rx="36" fill="#000"/><rect x="60" y="72" width="80" height="46" rx="8" fill="#D4AF37"/><circle cx="100" cy="95" r="18" fill="#000"/><circle cx="100" cy="95" r="10" fill="#D4AF37" opacity="0.25"/><circle cx="100" cy="95" r="4" fill="#D4AF37" opacity="0.5"/><line x1="82" y1="118" x2="30" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/><line x1="118" y1="118" x2="170" y2="185" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/></svg></div><div class="m-botcol"><div class="m-bub-bot">İkinize özel seçtiklerim bunlar, keyifli seyirler! 🍿</div><div class="m-mcard"><div class="m-mcard-p"><img src="https://image.tmdb.org/t/p/w185/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg" alt="La La Land" loading="lazy"></div><div class="m-mcard-i"><div class="m-mcard-t">La La Land</div><div class="m-mcard-m"><span class="m-badge">2016</span><span class="m-badge">Romantik</span><span class="m-rate">★ 7.9</span></div><div class="m-mcard-w">Hayalleri ve aşkı arasında kalan iki sanatçının renkli, müzikli ve buruk hikâyesi.</div><div class="m-acts"><div class="m-act on">🔖</div><div class="m-act">✅</div><div class="m-act">👍</div><div class="m-act">👎</div></div></div></div><div class="m-mcard"><div class="m-mcard-p"><img src="https://image.tmdb.org/t/p/w185/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" alt="Titanik" loading="lazy"></div><div class="m-mcard-i"><div class="m-mcard-t">Titanik</div><div class="m-mcard-m"><span class="m-badge">1997</span><span class="m-badge">Romantik</span><span class="m-rate">★ 7.9</span></div><div class="m-mcard-w">Unutulmaz bir aşk, devasa bir yolculuk. İkinizi de aynı anda ağlatacak bir klasik.</div><div class="m-acts"><div class="m-act">🔖</div><div class="m-act">✅</div><div class="m-act">👍</div><div class="m-act">👎</div></div></div></div></div></div>
             </div>
-          </div>
-          <div class="s-tabbar">
-            <div class="s-tab"><div class="s-tab-icon">🧭</div><div class="s-tab-label">Keşfet</div></div>
-            <div class="s-tab"><div class="s-tab-icon">💬</div><div class="s-tab-label" style="color:#D4AF37;">Chat</div></div>
-            <div class="s-tab"><div class="s-tab-icon">👤</div><div class="s-tab-label">Profil</div></div>
+            <div class="m-inputrow">
+              <div class="m-sendbtn">💡</div>
+              <div class="m-inputbox">Nasıl bir film veya dizi izlemek istersin?</div>
+              <div class="m-sendbtn" style="color:rgba(255,255,255,0.3);">↑</div>
+            </div>
+            <div class="m-tabbar"><div class="m-tab"><div class="m-tab-ic">🧭</div><div class="m-tab-lb">Keşfet</div></div><div class="m-tab"><div class="m-tab-ic">💬</div><div class="m-tab-lb on">Chat</div></div><div class="m-tab"><div class="m-tab-ic">👤</div><div class="m-tab-lb">Profil</div></div></div>
           </div>
         </div>
       </div>
@@ -348,36 +352,31 @@
       <div class="slide">
         <div class="phone">
           <div class="phone-notch"></div>
-          <div style="background:#000;">
-            <div class="s-detail-poster">
-              <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar">
-              <div class="s-detail-gradient"></div>
-              <div class="s-detail-back">←</div>
+          <div class="m-app">
+            <div class="m-body">
+              <div class="m-dt-top">
+                <div class="m-dt-back">←</div>
+                <div class="m-dt-trailer">▶ <b>Fragmanı İzle</b></div>
+                <div style="width:36px;"></div>
+              </div>
+              <div class="m-dt-backdrop"><img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Yıldızlararası" loading="lazy"><div class="m-dt-grad"></div></div>
+              <div class="m-dt-content">
+                <div class="m-dt-title">Yıldızlararası</div>
+                <div class="m-dt-meta"><span class="m-dt-badge">2014</span><span class="m-dt-rate">★ 8.7</span><span class="m-dt-badge">169 dk</span></div>
+                <div class="m-dt-ov">Dünya'nın sonu yaklaşırken bir grup kâşif, insanlığa yeni bir yuva bulmak için bir solucan deliğinden geçerek zamanın ve uzayın sınırlarını zorlayan bir yolculuğa çıkar.</div>
+                <div class="m-dt-actions">
+                  <div class="m-dt-act">🔖<span>Listele</span></div>
+                  <div class="m-dt-act" style="border-color:#059669;background:#05966922;">✅<span style="color:#059669;">İzlendi</span></div>
+                  <div class="m-dt-act" style="border-color:#D4AF37;background:#D4AF3722;">👍<span style="color:#D4AF37;">Beğenildi</span></div>
+                  <div class="m-dt-act">👎<span>Beğenme</span></div>
+                </div>
+                <div class="m-dt-volp">
+                  <div class="m-dt-volp-h">🎬 <b>Volp bu film hakkında şöyle düşünüyor:</b></div>
+                  <div class="m-dt-volp-t">Uzay, zaman ve bir babanın sevgisi. Bu film sizi hem ağlatacak hem de evrenin büyüklüğü karşısında küçük hissettirecek. Son sahne inanılmaz. ✨</div>
+                </div>
+              </div>
             </div>
-            <div class="s-detail-content">
-              <div class="s-detail-title">Interstellar</div>
-              <div class="s-detail-meta">
-                <div class="s-meta-badge">2014</div>
-                <div class="s-meta-badge">★ 8.7</div>
-                <div class="s-meta-badge">169 dk</div>
-                <div class="s-meta-badge">Sci-Fi</div>
-              </div>
-              <div class="s-detail-actions">
-                <div class="s-action-btn">🔖<div class="s-action-label">Listele</div></div>
-                <div class="s-action-btn active">✅<div class="s-action-label">İzlendi</div></div>
-                <div class="s-action-btn active">👍<div class="s-action-label">Beğenildi</div></div>
-                <div class="s-action-btn">👎<div class="s-action-label">Beğenme</div></div>
-              </div>
-              <div class="s-volp-box">
-                <div class="s-volp-header">🎬 Volp bu film hakkında şöyle düşünüyor:</div>
-                <div class="s-volp-text">Uzay, zaman ve bir babanın sevgisi. Bu film sizi hem ağlatacak hem de evrenin büyüklüğü karşısında küçük hissettirecek. Son sahne inanılmaz. ✨</div>
-              </div>
-            </div>
-          </div>
-          <div class="s-tabbar">
-            <div class="s-tab"><div class="s-tab-icon">🧭</div><div class="s-tab-label">Keşfet</div></div>
-            <div class="s-tab"><div class="s-tab-icon">💬</div><div class="s-tab-label">Chat</div></div>
-            <div class="s-tab"><div class="s-tab-icon">👤</div><div class="s-tab-label">Profil</div></div>
+            <div class="m-ask">💬 <b>Volp'a sor</b></div>
           </div>
         </div>
       </div>
@@ -386,33 +385,33 @@
       <div class="slide">
         <div class="phone">
           <div class="phone-notch"></div>
-          <div style="background:#000;">
-            <div class="s-profile-top">
-              <div class="s-avatar">T</div>
-              <div class="s-profile-name">tahapolat</div>
-              <div class="s-profile-email">taha@gmail.com</div>
-              <div class="s-stats-row">
-                <div class="s-stat"><div class="s-stat-num">24</div><div class="s-stat-label">İzlendi</div></div>
-                <div class="s-stat"><div class="s-stat-num">12</div><div class="s-stat-label">Listede</div></div>
-                <div class="s-stat"><div class="s-stat-num">18</div><div class="s-stat-label">Beğenildi</div></div>
+          <div class="m-app">
+            <div class="m-body">
+              <div class="m-pr-top">
+                <div class="m-pr-av">T</div>
+                <div class="m-pr-name">tahapolat</div>
+                <div class="m-pr-mail">taha@gmail.com</div>
+              </div>
+              <div class="m-pr-stats">
+                <div class="m-pr-stat"><b>24</b><span>İzlendi</span></div>
+                <div class="m-pr-stat"><b>12</b><span>Listede</span></div>
+                <div class="m-pr-stat"><b>18</b><span>Beğenildi</span></div>
+              </div>
+              <div class="m-pr-sec">
+                <div class="m-pr-st">Görünüm</div>
+                <div class="m-pr-row"><span class="m-pr-ic">🌙</span><span class="m-pr-l">Koyu Mod</span><span class="m-toggle"><i></i></span></div>
+              </div>
+              <div class="m-pr-sec">
+                <div class="m-pr-st">Filmlerim</div>
+                <div class="m-pr-row"><span class="m-pr-ic">🔖</span><span class="m-pr-l">İzleme Listem</span><span class="m-pr-c">12 ›</span></div><div class="m-pr-row"><span class="m-pr-ic">✅</span><span class="m-pr-l">İzlenmiş Filmler</span><span class="m-pr-c">24 ›</span></div><div class="m-pr-row"><span class="m-pr-ic">👍</span><span class="m-pr-l">Beğenilen Filmler</span><span class="m-pr-c">18 ›</span></div><div class="m-pr-row"><span class="m-pr-ic">👎</span><span class="m-pr-l">Beğenilmeyen Filmler</span><span class="m-pr-c">3 ›</span></div><div class="m-pr-row"><span class="m-pr-ic">⭐</span><span class="m-pr-l">Favori Oyuncularım</span><span class="m-pr-c">5 ›</span></div><div class="m-pr-row"><span class="m-pr-ic">🎬</span><span class="m-pr-l">Favori Yönetmenlerim</span><span class="m-pr-c">3 ›</span></div>
+              </div>
+              <div class="m-pr-sec" style="margin-top:20px;">
+                <div class="m-pr-st">Ayarlar</div>
+                <div class="m-pr-row"><span class="m-pr-ic s">🔐</span><span class="m-pr-l">Şifre Değiştir</span><span class="m-pr-c">›</span></div>
+                <div class="m-pr-row"><span class="m-pr-ic s">ℹ️</span><span class="m-pr-l">Hakkında</span><span class="m-pr-c">›</span></div>
               </div>
             </div>
-            <div class="s-lists">
-              <div class="s-list-title">Filmlerim</div>
-              <div class="s-list-row"><span class="s-list-icon">🔖</span><span class="s-list-name">İzleme Listem</span><span class="s-list-count">12 ›</span></div>
-              <div class="s-list-row"><span class="s-list-icon">✅</span><span class="s-list-name">İzlediklerim</span><span class="s-list-count">24 ›</span></div>
-              <div class="s-list-row"><span class="s-list-icon">👍</span><span class="s-list-name">Beğendiklerim</span><span class="s-list-count">18 ›</span></div>
-              <div class="s-list-row"><span class="s-list-icon">⭐</span><span class="s-list-name">Favori Oyuncular</span><span class="s-list-count">5 ›</span></div>
-              <div class="s-list-row"><span class="s-list-icon">🎬</span><span class="s-list-name">Favori Yönetmenler</span><span class="s-list-count">3 ›</span></div>
-              <div class="s-list-title" style="margin-top:10px;">Ayarlar</div>
-              <div class="s-list-row"><span class="s-list-icon">🌙</span><span class="s-list-name">Koyu Mod</span><div style="width:32px;height:18px;border-radius:9px;background:#D4AF37;display:flex;align-items:center;padding:3px;justify-content:flex-end;"><div style="width:12px;height:12px;border-radius:6px;background:#fff;"></div></div></div>
-              <div class="s-list-row"><span class="s-list-icon">🔐</span><span class="s-list-name">Şifre Değiştir</span><span class="s-list-count">›</span></div>
-            </div>
-          </div>
-          <div class="s-tabbar">
-            <div class="s-tab"><div class="s-tab-icon">🧭</div><div class="s-tab-label">Keşfet</div></div>
-            <div class="s-tab"><div class="s-tab-icon">💬</div><div class="s-tab-label">Chat</div></div>
-            <div class="s-tab"><div class="s-tab-icon">👤</div><div class="s-tab-label" style="color:#D4AF37;">Profil</div></div>
+            <div class="m-tabbar"><div class="m-tab"><div class="m-tab-ic">🧭</div><div class="m-tab-lb">Keşfet</div></div><div class="m-tab"><div class="m-tab-ic">💬</div><div class="m-tab-lb">Chat</div></div><div class="m-tab"><div class="m-tab-ic">👤</div><div class="m-tab-lb on">Profil</div></div></div>
           </div>
         </div>
       </div>
@@ -421,54 +420,17 @@
       <div class="slide">
         <div class="phone">
           <div class="phone-notch"></div>
-          <div style="background:#000;">
-            <div class="s-search-header">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-                <div style="font-size:10px;color:rgba(255,255,255,0.4);">←</div>
-                <div style="font-size:13px;font-weight:700;color:#fff;">Film / Dizi Ara</div>
-                <div style="width:18px;"></div>
+          <div class="m-app">
+            <div class="m-body">
+              <div class="m-se-h">
+                <div class="m-se-back">←</div>
+                <div class="m-se-title">Film / Dizi Ara</div>
+                <div style="width:48px;"></div>
               </div>
-              <div class="s-filter-tabs">
-                <div class="s-ftab active">🎬 Tümü</div>
-                <div class="s-ftab">🎥 Film</div>
-                <div class="s-ftab">📺 Dizi</div>
-              </div>
-              <div class="s-search-bar">
-                <span style="font-size:12px;color:rgba(255,255,255,0.3);">🔍</span>
-                <div class="s-search-input">Film veya dizi ara...</div>
-              </div>
+              <div class="m-se-chips"><span class="m-chip on">🎬 Tümü</span><span class="m-chip">🎥 Film</span><span class="m-chip">📺 Dizi</span></div>
+              <div class="m-se-box">Film veya dizi adı girin</div>
+              <div class="m-se-list"><div class="m-sr"><div class="m-sr-p"><img src="https://image.tmdb.org/t/p/w185/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Kara Şövalye" loading="lazy"></div><div class="m-sr-i"><div class="m-sr-t">Kara Şövalye</div><div class="m-sr-m"><span class="m-sr-y">2008</span><span class="m-sr-r">★ 9.0</span><span class="m-type">🎬 Film</span></div><div class="m-sr-o">Batman, Gotham'ı Joker'in yarattığı kaostan korumak için sınırlarını zorlar.</div></div></div><div class="m-sr"><div class="m-sr-p"><img src="https://image.tmdb.org/t/p/w185/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Breaking Bad" loading="lazy"></div><div class="m-sr-i"><div class="m-sr-t">Breaking Bad</div><div class="m-sr-m"><span class="m-sr-y">2008</span><span class="m-sr-r">★ 9.5</span><span class="m-type tv">📺 Dizi</span></div><div class="m-sr-o">Kanser teşhisi konan bir kimya öğretmeni, ailesinin geleceği için suç dünyasına adım atar.</div></div></div><div class="m-sr"><div class="m-sr-p"><img src="https://image.tmdb.org/t/p/w185/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Başlangıç" loading="lazy"></div><div class="m-sr-i"><div class="m-sr-t">Başlangıç</div><div class="m-sr-m"><span class="m-sr-y">2010</span><span class="m-sr-r">★ 8.8</span><span class="m-type">🎬 Film</span></div><div class="m-sr-o">Rüyaların içine girerek fikir çalan bir hırsız, imkânsız bir görev üstlenir.</div></div></div><div class="m-sr"><div class="m-sr-p"><img src="https://image.tmdb.org/t/p/w185/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg" alt="Game of Thrones" loading="lazy"></div><div class="m-sr-i"><div class="m-sr-t">Game of Thrones</div><div class="m-sr-m"><span class="m-sr-y">2011</span><span class="m-sr-r">★ 9.2</span><span class="m-type tv">📺 Dizi</span></div><div class="m-sr-o">Yedi krallığın tahtı için soylu aileler arasında amansız bir mücadele başlar.</div></div></div><div class="m-sr"><div class="m-sr-p"><img src="https://image.tmdb.org/t/p/w185/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parazit" loading="lazy"></div><div class="m-sr-i"><div class="m-sr-t">Parazit</div><div class="m-sr-m"><span class="m-sr-y">2019</span><span class="m-sr-r">★ 8.5</span><span class="m-type">🎬 Film</span></div><div class="m-sr-o">Yoksul bir ailenin zengin bir eve sızmasıyla başlayan, mizah ve gerilim dolu hikâye.</div></div></div><div class="m-sr"><div class="m-sr-p"><img src="https://image.tmdb.org/t/p/w185/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Yıldızlararası" loading="lazy"></div><div class="m-sr-i"><div class="m-sr-t">Yıldızlararası</div><div class="m-sr-m"><span class="m-sr-y">2014</span><span class="m-sr-r">★ 8.7</span><span class="m-type">🎬 Film</span></div><div class="m-sr-o">İnsanlığın geleceği için bir grup kâşif solucan deliğinden geçerek yeni bir dünya arar.</div></div></div></div>
             </div>
-            <div class="s-search-results">
-              <div class="s-result-row">
-                <div class="s-result-poster"><img src="https://image.tmdb.org/t/p/w185/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Dark Knight"></div>
-                <div style="flex:1;">
-                  <div class="s-result-title">The Dark Knight</div>
-                  <div class="s-result-meta">2008 · ★ 9.0 <span class="s-type-badge">🎬 Film</span></div>
-                  <div class="s-result-overview">Batman, Gotham'ı Joker'den korumak için her şeyini riske atar.</div>
-                </div>
-              </div>
-              <div class="s-result-row">
-                <div class="s-result-poster"><img src="https://image.tmdb.org/t/p/w185/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception"></div>
-                <div style="flex:1;">
-                  <div class="s-result-title">Inception</div>
-                  <div class="s-result-meta">2010 · ★ 8.8 <span class="s-type-badge">🎬 Film</span></div>
-                  <div class="s-result-overview">Rüyaların içine girerek fikir çalmak üzerine kurulu gerilim.</div>
-                </div>
-              </div>
-              <div class="s-result-row">
-                <div class="s-result-poster"><img src="https://image.tmdb.org/t/p/w185/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite"></div>
-                <div style="flex:1;">
-                  <div class="s-result-title">Parasite</div>
-                  <div class="s-result-meta">2019 · ★ 8.5 <span class="s-type-badge">🎬 Film</span></div>
-                  <div class="s-result-overview">Sınıf çatışmasını mizah ve gerilimle anlatan Kore yapımı.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="s-tabbar">
-            <div class="s-tab"><div class="s-tab-icon">🧭</div><div class="s-tab-label">Keşfet</div></div>
-            <div class="s-tab"><div class="s-tab-icon">💬</div><div class="s-tab-label">Chat</div></div>
-            <div class="s-tab"><div class="s-tab-icon">👤</div><div class="s-tab-label">Profil</div></div>
           </div>
         </div>
       </div>
@@ -477,54 +439,27 @@
       <div class="slide">
         <div class="phone">
           <div class="phone-notch"></div>
-          <div class="screen-filter-top">
-            <div class="s-section-title" style="margin-bottom:12px;">💥 Aksiyon <span>⚙️ Filtrele (2)</span></div>
-            <div style="display:flex;gap:6px;margin-bottom:10px;">
-              <div style="flex:1;background:rgba(212,175,55,0.12);border:0.5px solid #D4AF37;border-radius:16px;padding:7px 4px;text-align:center;font-size:9px;color:#D4AF37;font-weight:700;">🔥 Popüler</div>
-              <div style="flex:1;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:7px 4px;text-align:center;font-size:9px;color:rgba(255,255,255,0.5);">⭐ Puan</div>
-              <div style="flex:1;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:7px 4px;text-align:center;font-size:9px;color:rgba(255,255,255,0.5);">🆕 Yeni</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <div style="flex:1;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:6px;text-align:center;font-size:9px;color:rgba(255,255,255,0.5);">🎥 Film</div>
-              <div style="flex:1;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:6px;text-align:center;font-size:9px;color:rgba(255,255,255,0.5);">📺 Dizi</div>
-            </div>
-          </div>
-          <div class="screen-filter">
-            <div class="s-filter-header">
-              <div class="s-filter-title">Filtrele</div>
-              <div class="s-filter-close">✕</div>
-            </div>
-            <div class="s-filter-section">
-              <div class="s-filter-label">IMDb Puanı</div>
-              <div class="s-chips">
-                <div class="s-chip">Tümü</div>
-                <div class="s-chip on">7+</div>
-                <div class="s-chip">8+</div>
-                <div class="s-chip">9+</div>
+          <div class="m-app">
+            <div class="m-body">
+              <div class="m-cat-h">
+                <div class="m-cat-back">←</div>
+                <div class="m-cat-title">💥 Aksiyon</div>
+                <div class="m-cat-fbtn">⚙️ <b>Filtrele (2)</b></div>
               </div>
-            </div>
-            <div class="s-filter-section">
-              <div class="s-filter-label">Süre</div>
-              <div class="s-chips">
-                <div class="s-chip">Tümü</div>
-                <div class="s-chip">60 dk altı</div>
-                <div class="s-chip on">~90 dk</div>
-                <div class="s-chip">2 saat+</div>
+              <div class="m-cat-sorts">
+                <div class="m-cat-row"><span class="m-sort on" style="flex:1;">🔥 Popüler</span><span class="m-sort" style="flex:1;">⭐ Puan</span><span class="m-sort" style="flex:1;">🆕 En Yeni</span></div>
+                <div class="m-cat-row" style="gap:6px;padding-top:0;"><span class="m-sort">🎥 Film</span><span class="m-sort">📺 Dizi</span></div>
               </div>
+              <div class="m-grid"><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Kara Şövalye" loading="lazy"><div class="m-gc-b">★8.5</div></div><div class="m-gc-t">Kara Şövalye</div><div class="m-gc-y">2008</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="Matrix" loading="lazy"><div class="m-gc-b">★8.2</div></div><div class="m-gc-t">Matrix</div><div class="m-gc-y">1999</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg" alt="Mad Max: Öfkeli Yollar" loading="lazy"><div class="m-gc-b">★7.6</div></div><div class="m-gc-t">Mad Max: Öfkeli Yollar</div><div class="m-gc-y">2015</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg" alt="Gladyatör" loading="lazy"><div class="m-gc-b">★8.2</div></div><div class="m-gc-t">Gladyatör</div><div class="m-gc-y">2000</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg" alt="John Wick" loading="lazy"><div class="m-gc-b">★7.4</div></div><div class="m-gc-t">John Wick</div><div class="m-gc-y">2014</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Başlangıç" loading="lazy"><div class="m-gc-b">★8.4</div></div><div class="m-gc-t">Başlangıç</div><div class="m-gc-y">2010</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg" alt="Dövüş Kulübü" loading="lazy"><div class="m-gc-b">★8.4</div></div><div class="m-gc-t">Dövüş Kulübü</div><div class="m-gc-y">1999</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" alt="Ucuz Roman" loading="lazy"><div class="m-gc-b">★8.5</div></div><div class="m-gc-t">Ucuz Roman</div><div class="m-gc-y">1994</div></div><div class="m-gc"><div class="m-gc-p"><img src="https://image.tmdb.org/t/p/w185/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Yıldızlararası" loading="lazy"><div class="m-gc-b">★8.5</div></div><div class="m-gc-t">Yıldızlararası</div><div class="m-gc-y">2014</div></div></div>
             </div>
-            <div class="s-filter-section">
-              <div class="s-filter-label">Yıl</div>
-              <div class="s-chips">
-                <div class="s-chip">Tümü</div>
-                <div class="s-chip on">2020+</div>
-                <div class="s-chip">2010+</div>
-                <div class="s-chip">2000+</div>
-                <div class="s-chip">Klasik</div>
-              </div>
-            </div>
-            <div class="s-filter-btns">
-              <div class="s-filter-reset">Sıfırla</div>
-              <div class="s-filter-apply">Uygula</div>
+            <div class="m-tabbar"><div class="m-tab"><div class="m-tab-ic">🧭</div><div class="m-tab-lb on">Keşfet</div></div><div class="m-tab"><div class="m-tab-ic">💬</div><div class="m-tab-lb">Chat</div></div><div class="m-tab"><div class="m-tab-ic">👤</div><div class="m-tab-lb">Profil</div></div></div>
+            <div class="m-dim"></div>
+            <div class="m-sheet">
+              <div class="m-sheet-h"><div class="m-sheet-t">Filtrele</div><div class="m-sheet-x">✕</div></div>
+              <div class="m-flabel">IMDb Puanı</div><div class="m-fchips"><span class="m-fchip">Tümü</span><span class="m-fchip on">7+</span><span class="m-fchip">8+</span><span class="m-fchip">9+</span></div>
+              <div class="m-flabel">Süre</div><div class="m-fchips"><span class="m-fchip">Tümü</span><span class="m-fchip">60 dk altı</span><span class="m-fchip">~90 dk</span><span class="m-fchip on">2 saat+</span></div>
+              <div class="m-flabel">Yıl</div><div class="m-fchips"><span class="m-fchip on">Tümü</span><span class="m-fchip">2020+</span><span class="m-fchip">2010+</span><span class="m-fchip">2000+</span><span class="m-fchip">Klasik</span></div>
+              <div class="m-sheet-btns"><div class="m-reset">Sıfırla</div><div class="m-apply">Uygula</div></div>
             </div>
           </div>
         </div>
