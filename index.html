@@ -363,13 +363,13 @@
   <a class="hero-notify" href="#download">Çıkınca haber al ↓</a>
 
   <!-- SLIDER -->
-  <div id="slideLabel" class="slide-label" aria-live="polite">🧭 Keşfet</div>
-  <div class="slider-wrapper">
+  <div id="slideLabel" class="slide-label" aria-live="polite"><span aria-hidden="true">🧭</span> Keşfet</div>
+  <div class="slider-wrapper" role="region" aria-label="Uygulama ekranları">
     <div class="slider-track" id="sliderTrack">
 
       <!-- SLIDE 1: KEŞFET -->
-      <div class="slide">
-        <div class="phone">
+      <div class="slide" role="img" aria-label="Volp uygulamasından Keşfet ekranı (1/6)">
+        <div class="phone" aria-hidden="true">
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-body">
@@ -391,8 +391,8 @@
       </div>
 
       <!-- SLIDE 2: CHAT -->
-      <div class="slide">
-        <div class="phone">
+      <div class="slide" role="img" aria-label="Volp uygulamasından Chat ekranı (2/6)">
+        <div class="phone" aria-hidden="true">
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-chat-h">
@@ -419,8 +419,8 @@
       </div>
 
       <!-- SLIDE 3: FİLM DETAY -->
-      <div class="slide">
-        <div class="phone">
+      <div class="slide" role="img" aria-label="Volp uygulamasından Film Detay ekranı (3/6)">
+        <div class="phone" aria-hidden="true">
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-body">
@@ -452,8 +452,8 @@
       </div>
 
       <!-- SLIDE 4: PROFİL -->
-      <div class="slide">
-        <div class="phone">
+      <div class="slide" role="img" aria-label="Volp uygulamasından Profil ekranı (4/6)">
+        <div class="phone" aria-hidden="true">
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-body">
@@ -487,8 +487,8 @@
       </div>
 
       <!-- SLIDE 5: ARAMA -->
-      <div class="slide">
-        <div class="phone">
+      <div class="slide" role="img" aria-label="Volp uygulamasından Arama ekranı (5/6)">
+        <div class="phone" aria-hidden="true">
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-body">
@@ -506,8 +506,8 @@
       </div>
 
       <!-- SLIDE 6: FİLTRELEME -->
-      <div class="slide">
-        <div class="phone">
+      <div class="slide" role="img" aria-label="Volp uygulamasından Filtreleme ekranı (6/6)">
+        <div class="phone" aria-hidden="true">
           <div class="phone-notch"></div>
           <div class="m-app">
             <div class="m-body">
@@ -712,7 +712,12 @@
   function goTo(idx) {
     current = (idx + total) % total;
     track.style.transform = `translateX(-${current * 100}%)`;
-    labelEl.textContent = labels[current];
+    const parts = labels[current].split(' ');
+    labelEl.textContent = '';
+    const ico = document.createElement('span');
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = parts.shift();
+    labelEl.append(ico, ' ' + parts.join(' '));
     document.querySelectorAll('.dot').forEach((d, i) => {
       d.classList.toggle('active', i === current);
       d.setAttribute('aria-current', i === current ? 'true' : 'false');
