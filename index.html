@@ -50,7 +50,9 @@
     .slide { min-width: 100%; display: flex; justify-content: center; }
 
     /* PHONE — tek boyut */
-    .phone { width: 260px; background: #0a0a0a; border-radius: 40px; border: 2px solid rgba(255,255,255,0.14); overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.12); position: relative; }
+    .phone { width: 260px; background: #0a0a0a; border-radius: 40px; border: 2px solid rgba(255,255,255,0.14); overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.12); position: relative; display: flex; flex-direction: column; }
+    /* Ekran içeriği telefonu doldursun, alt sekme çubuğu en alta otursun */
+    .phone > :nth-child(2) { flex: 1 0 auto; }
     .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; background: #0a0a0a; border-radius: 0 0 18px 18px; z-index: 10; }
 
     /* NAV DOTS */
@@ -281,7 +283,7 @@
                 <div class="s-movie-name">Inception</div>
               </div>
               <div class="s-movie-card">
-                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7enYsLegHnDmni69.jpg" alt="Godfather"><div class="s-imdb">★9.2</div></div>
+                <div class="s-movie-poster"><img src="https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="Godfather"><div class="s-imdb">★9.2</div></div>
                 <div class="s-movie-name">Godfather</div>
               </div>
             </div>
