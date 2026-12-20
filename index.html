@@ -338,6 +338,8 @@
     .btn-store-outline[aria-disabled="true"]:hover { background: transparent; }
     .tmdb-note { color: var(--text3); font-size: 12px; max-width: 520px; margin: 0 auto 12px; line-height: 1.5; }
     .tmdb-note a { color: var(--text2); }
+    .tmdb-logo { display: inline-block; margin: 4px auto 8px; opacity: .85; }
+    .tmdb-logo img { display: block; height: 12px; width: auto; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     @media (max-width: 600px) {
@@ -711,7 +713,8 @@
     <a href="/hesap-silme">Hesap ve Veri Silme</a>
     <a href="mailto:info@volp.app">İletişim</a>
   </div>
-  <p class="tmdb-note">Film ve dizi bilgileri ile görseller <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>'den alınır. Volp, TMDB API'sini kullanır ancak TMDB tarafından onaylanmış veya sertifikalandırılmış değildir.</p>
+  <a class="tmdb-logo" href="https://www.themoviedb.org/" rel="noopener" aria-label="TMDB"><img src="/tmdb-logo.svg" alt="TMDB" width="92" height="12"></a>
+  <p class="tmdb-note">This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.<br>Film ve dizi bilgileri ile görseller <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>'den, izleme platformu bilgileri JustWatch'tan alınır. Volp, TMDB'yi ve TMDB API'lerini kullanır ancak TMDB tarafından onaylanmış, sertifikalandırılmış ya da başka bir şekilde desteklenmiş değildir.</p>
   <p class="footer-copy">© 2026 Volp. Tüm hakları saklıdır.</p>
 </footer>
 
